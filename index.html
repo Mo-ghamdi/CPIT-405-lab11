@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CPIT-405 Lab 11 · Ajax and JSON</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<main class="page">
+    <header class="page-header">
+        <p class="eyebrow">CPIT-405 · Ajax, PHP, and JSON</p>
+        <h1>Lab 11</h1>
+        <p class="intro">Load PHP-generated student totals asynchronously and inspect the JSON response in the browser console.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="data-heading">
+        <div class="panel-heading">
+            <div>
+                <h2 id="data-heading">Student totals</h2>
+                <p>PHP stores the records in a keyed array. The endpoint converts that array to JSON.</p>
+            </div>
+            <button id="load-students" type="button">Load with Ajax</button>
+        </div>
+
+        <p id="request-status" class="status" role="status">Choose “Load with Ajax” to request the PHP endpoint.</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th scope="col">Name</th><th scope="col">Total</th></tr>
+                </thead>
+                <tbody id="student-rows">
+                    <tr><td colspan="2" class="empty">No records loaded yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="console-hint">Open Developer Tools → Console to see the Ajax response and a formatted table.</p>
+    </section>
+
+    <section class="panel json-panel" aria-labelledby="json-heading">
+        <h2 id="json-heading">JSON format</h2>
+        <p>The PHP endpoint returns an array of objects with <code>Name</code> and <code>Total</code> keys:</p>
+        <pre><code>[
+  { "Name": "Mohammad", "Total": 4 },
+  { "Name": "Fahad", "Total": 3.5 }
+]</code></pre>
+    </section>
+
+    <footer>Student ID: 2338595 · Mohamad Alghamdi</footer>
+</main>
+</body>
+</html>
